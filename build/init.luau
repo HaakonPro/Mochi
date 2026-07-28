@@ -8,10 +8,10 @@ local Header = fs.readFile("./build/header.luau")
 
 --//-------------------- REPLACE WITH YOUR VALUES IF YOU ARE MODIFYING --------------------\\--
 Header = Header:gsub("{{LICENSE}}", "MIT")
-	:gsub("{{AUTHOR}}", "YOUR_NAME")
+	:gsub("{{AUTHOR}}", "Haakon")
 	:gsub("{{DESCRIPTION}}", "A Roblox UI library.")
 	:gsub("{{BUILD_DATE}}", DateTime.now():formatLocalTime("%d/%m/%Y %H:%M:%S"))
-	:gsub("{{REPOSITORY}}", "https://github.com/YOUR_GITHUB/Mochi")
+	:gsub("{{REPOSITORY}}", "https://github.com/HaakonPro/Mochi")
 --\\---------------------------------------------------------------------------------------//--
 
 local function bundle()

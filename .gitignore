@@ -1,5 +1,6 @@
 node_modules/
-dist/
+dist/*
+!dist/Mochi.luau
 sourcemap.json
 .DS_Store
 Thumbs.db

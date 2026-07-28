@@ -1,7 +1,8 @@
 local HttpService = game:GetService("HttpService")
 
 local Creator = require("@self/Utils/Creator")
-local Components = require("@self/Components")
+local MainWindowComponent = require("@self/Components/MainWindow")
+local NotificationComponent = require("@self/Components/Notification")
 local binder = require("@self/Packages/binder")
 local Types = require("@self/types")
 local Assets = require("@self/Utils/Assets")
@@ -110,7 +111,7 @@ function Mochi:Initialise()
 		},
 	})
 
-	Components.Notification.Init(Mochi)
+	NotificationComponent.Init(Mochi)
 end
 
 --[=[
@@ -131,7 +132,7 @@ function Mochi:CreateWindow(config: WindowConfig)
 		return
 	end
 
-	local Window = Components.MainWindow(config, Mochi)
+	local Window = MainWindowComponent(config, Mochi)
 	Mochi.Windows.MainWindow = Window
 	Mochi.Flags[config.Flag] = Window
 
@@ -162,7 +163,7 @@ function Mochi:Notification(config: NotificationConfig)
 	assert(config.Flag, "Mochi | Notification requires a Flag")
 	assert(not Mochi.Flags[config.Flag], `Mochi | Flag "{config.Flag}" is already in use`)
 
-	local notification = Components.Notification:Notify(config)
+	local notification = NotificationComponent:Notify(config)
 	Mochi.Flags[config.Flag] = notification
 
 	return notification

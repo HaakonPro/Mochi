@@ -1212,7 +1212,7 @@ return function(config: Types.WindowConfig, Mochi)
 			assert(elementConfig.Flag, `Mochi | Add{elementName} requires a Flag`)
 			assert(not Mochi.Flags[elementConfig.Flag], `Mochi | Flag "{elementConfig.Flag}" is already in use`)
 
-			local Elements = require("../Elements")
+			local Elements = require("../ElementsIndex")
 			local element = Elements[elementName](container, elementConfig, Mochi)
 			Mochi.Flags[elementConfig.Flag] = element
 
