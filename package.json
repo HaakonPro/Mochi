@@ -1,0 +1,15 @@
+{
+  "name": "mochi",
+  "version": "0.1.0",
+  "description": "A Roblox UI library.",
+  "main": "src/init.luau",
+  "scripts": {
+    "dev-bundle": "lune run build/init.development.luau",
+    "buildmodel": "mkdirp dist && rojo build build.project.json -o dist/Mochi.rbxm",
+    "bundle": "lune run build",
+    "build": "pnpm buildmodel && pnpm bundle"
+  },
+  "devDependencies": {
+    "mkdirp": "^3.0.1"
+  }
+}

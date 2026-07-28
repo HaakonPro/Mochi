@@ -1,0 +1,23 @@
+{
+  "name": "Mochi",
+  "tree": {
+    "$className": "DataModel",
+
+    "ReplicatedStorage": {
+      "Mochi": {
+        "$path": "src"
+      },
+      "MochiBundled": {
+        "$path": "dist/Mochi.luau"
+      }
+    },
+
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Mochi Test": {
+          "$path": "test/example.client.luau"
+        }
+      }
+    }
+  }
+}
