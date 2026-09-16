@@ -35,11 +35,24 @@ end
 export type WindowConfig = Types.WindowConfig
 export type NotificationConfig = Types.NotificationConfig
 
+local PlayerGui = game.Players.LocalPlayer.PlayerGui
+
+-- Destroy any previous run's UI before creating a new one -- re-executing
+-- this script (loadstring, or re-running in Studio) would otherwise just
+-- keep stacking up new ScreenGuis under the same name forever. A loop
+-- rather than a single FindFirstChild also mops up any duplicates that
+-- already piled up from before this fix existed.
+for _, existing in PlayerGui:GetChildren() do
+	if existing.Name == "Mochi Test " and existing:IsA("ScreenGui") then
+		existing:Destroy()
+	end
+end
+
 local GUI = Creator:New("ScreenGui", {
 	Properties = {
 		Name = "Mochi Test ",
 		IgnoreGuiInset = true,
-		Parent = game.Players.LocalPlayer.PlayerGui,
+		Parent = PlayerGui,
 	},
 })
 
